@@ -4,7 +4,7 @@
 
 v0.2.0 · MHGU 1.4.0 · Recomp / Forge 插件
 
-[下载安装包](https://github.com/XDfield/MHGU-Progressive-Sharpen/raw/main/release/MHGU-Progressive-Sharpen-v0.2.0-Recomp.zip) · [源码标签 v0.2.0](https://github.com/XDfield/MHGU-Progressive-Sharpen/tree/v0.2.0)
+[下载安装包](https://github.com/XDfield/MHGU-Progressive-Sharpen/releases/download/v0.2.0/MHGU-Progressive-Sharpen-v0.2.0-Recomp.zip) · [Release v0.2.0](https://github.com/XDfield/MHGU-Progressive-Sharpen/releases/tag/v0.2.0)
 
 ## 功能
 
@@ -65,4 +65,4 @@ rustc --test src/session.rs -o /tmp/session_tests && /tmp/session_tests
 
 安装包 SHA-256：`aa482810b065ae3396e93806ab8d3158b8afad5bd47499eb4957b873fb614de4`
 
-仓库保存展开的源码与构建材料；安装包存放于 `release/` 目录（也可从 Release 页面下载）。上游历史版本及标签保持原样。
+仓库保存展开的源码与构建材料；安装包统一从 Release 下载。上游历史版本及标签保持原样。

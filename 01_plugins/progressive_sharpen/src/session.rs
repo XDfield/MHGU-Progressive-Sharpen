@@ -3,6 +3,11 @@ pub fn restore_amount(delta: u32, current: u32, maximum: u32) -> u32 {
     delta.min(maximum.saturating_sub(current))
 }
 
+/// Once a stroke has been applied, full sharpness may skip the remaining rub frames.
+pub fn finish_early(current: u32, maximum: u32, completed: u32, frame: f32) -> bool {
+    maximum > 0 && current >= maximum && completed >= 1 && frame >= 100.0 && frame < 238.0
+}
+
 #[derive(Default)]
 pub struct Session {
     pub count: u32,
@@ -99,6 +104,18 @@ mod tests {
             [37, 38, 37, 38]
         );
     }
+    #[test]
+    fn finish_early_only_after_a_stroke_and_before_tail() {
+        assert!(finish_early(350, 350, 1, 100.0));
+        assert!(finish_early(351, 350, 1, 237.9));
+        assert!(!finish_early(349, 350, 1, 100.0));
+        assert!(!finish_early(350, 0, 1, 100.0));
+        assert!(!finish_early(350, 350, 0, 100.0));
+        assert!(!finish_early(350, 350, 1, 99.9));
+        assert!(!finish_early(350, 350, 1, 238.0));
+        assert!(!finish_early(350, 350, 1, f32::NAN));
+    }
+
     #[test]
     fn skip_repeat_and_restart() {
         let mut s = Session::begin(1, 150).unwrap();

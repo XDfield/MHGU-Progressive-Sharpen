@@ -264,7 +264,7 @@ fn sharpen(p: u32) {
                 wr((p + 0x4fc) as *mut f32, 238.0);
                 wr((p + 0x500) as *mut f32, 238.0);
                 wr((p + 0x514) as *mut f32, 238.0);
-                s.completed = s.count;
+                s.complete_early();
                 info!("[psharp] full sharpness at frame {:.1} -> 238", frame);
             }
         }
@@ -295,6 +295,6 @@ fn main() {
         forge::install_hook!(BASE, sharpness);
         forge::install_hook!(BASE, consume);
         forge::install_hook!(BASE, sharpen);
-        info!("[psharp] loaded v0.2.0 (early finish fork)");
+        info!("[psharp] loaded v0.2.1 (early finish fork)");
     }
 }

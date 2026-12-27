@@ -2,9 +2,9 @@
 
 基于 [Akumi-xu/MHGU-Progressive-Sharpen](https://github.com/Akumi-xu/MHGU-Progressive-Sharpen) v0.1.1 的 Fork，保留原项目署名与 MulanPSL-2.0 许可证。
 
-v0.2.0 · MHGU 1.4.0 · Recomp / Forge 插件
+v0.2.1 · MHGU 1.4.0 · Recomp / Forge 插件
 
-[下载安装包](https://github.com/XDfield/MHGU-Progressive-Sharpen/releases/download/v0.2.0/MHGU-Progressive-Sharpen-v0.2.0-Recomp.zip) · [Release v0.2.0](https://github.com/XDfield/MHGU-Progressive-Sharpen/releases/tag/v0.2.0)
+[下载安装包](https://github.com/XDfield/MHGU-Progressive-Sharpen/releases/download/v0.2.1/MHGU-Progressive-Sharpen-v0.2.1-Recomp.zip) · [Release v0.2.1](https://github.com/XDfield/MHGU-Progressive-Sharpen/releases/tag/v0.2.1)
 
 ## 功能
 
@@ -16,6 +16,7 @@ v0.2.0 · MHGU 1.4.0 · Recomp / Forge 插件
 - **满斩提前收尾（本 Fork 新增）**：完成至少一次恢复后，如果斩味已达到当前上限，直接把磨刀动作推进到收尾帧（238），不再等待后续摩擦动画；回避取消逻辑保持不变。
 - 单个 `progressive_sharpen.nro` 即可完成全部功能，不需要额外探针 NRO 或二进制补丁。
 - 继承上游 v0.1.1 修复：满斩后不再反复触发满值提示。
+- v0.2.1 修复：满斩提前收尾后不再执行原版收尾恢复，避免出现两次“锋利度最大化”提示。
 
 只缺 35 点斩味时，第一下即可补满并提前收尾；本 MOD 分摊原版恢复点数，不把每次的实际缺口强制分成四份。
 
@@ -59,10 +60,10 @@ python3 ../../06_tools/check_relocations.py progressive_sharpen.nro
 rustc --test src/session.rs -o /tmp/session_tests && /tmp/session_tests
 ```
 
-构建脚本自动检查 NRO 重定位；本版构建与 4 项自检通过。源码为本版快照，不包含游戏文件、生成的游戏 C 源码、存档或密钥。
+构建脚本自动检查 NRO 重定位；本版构建与 5 项自检通过。源码为本版快照，不包含游戏文件、生成的游戏 C 源码、存档或密钥。
 
 依赖：[Forge](https://github.com/Fexty12573/forge) / `mhgu-forge`。上游开发使用 ChatGPT Codex 辅助；本 Fork 的提前收尾改动由 XDfield 维护。
 
-安装包 SHA-256：`aa482810b065ae3396e93806ab8d3158b8afad5bd47499eb4957b873fb614de4`
+安装包 SHA-256：`5cabdd3514f94f243c507f18e3abcfcbfad84f1e80d8ff3b845eaf1a4befeae1`
 
 仓库保存展开的源码与构建材料；安装包统一从 Release 下载。上游历史版本及标签保持原样。

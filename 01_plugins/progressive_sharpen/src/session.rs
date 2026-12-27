@@ -62,6 +62,12 @@ impl Session {
         self.consumed = true;
         delta
     }
+
+    /// Finish the session early and suppress any remaining native completion restore.
+    pub fn complete_early(&mut self) {
+        self.completed = self.count;
+        self.issued = self.total;
+    }
 }
 
 #[cfg(test)]
@@ -114,6 +120,21 @@ mod tests {
         assert!(!finish_early(350, 350, 1, 99.9));
         assert!(!finish_early(350, 350, 1, 238.0));
         assert!(!finish_early(350, 350, 1, f32::NAN));
+    }
+
+    #[test]
+    fn early_finish_suppresses_remaining_native_restore() {
+        let mut s = Session::begin(4, 150).unwrap();
+        assert_eq!(s.observe(96.0, 96.0), 0);
+        assert_eq!(s.observe(100.0, 100.0), 1);
+        assert_eq!(s.commit(), 37);
+        s.complete_early();
+        assert_eq!(s.issued, 150);
+        assert_eq!(s.completed, 4);
+        assert_eq!(s.commit(), 0);
+        assert_eq!(s.observe(238.0, 238.0), 0);
+        // Native completion passes delta=150; the hook subtracts issued=150 and skips it.
+        assert_eq!(150u32.saturating_sub(s.issued), 0);
     }
 
     #[test]

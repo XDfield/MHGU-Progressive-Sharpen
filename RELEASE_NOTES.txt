@@ -1,6 +1,8 @@
-MHGU 逐次磨刀与翻滚取消 v0.2.0（提前收尾 Fork）
+MHGU 逐次磨刀与翻滚取消 v0.2.1（提前收尾 Fork）
 
 基于 Akumi-xu/MHGU-Progressive-Sharpen v0.1.1 的 Fork，保留上游署名与 MulanPSL-2.0 许可证。
+
+v0.2.1 修复：满斩提前收尾后将已分配恢复量补齐为总量，跳过原版收尾时的重复恢复调用，避免出现两次“锋利度最大化”提示。
 
 v0.2.0 新增：完成至少一次恢复后，如果斩味已达到当前上限，直接跳到磨刀收尾帧（238），不再等待后续摩擦动画；保留回避取消、道具消耗与满斩上限逻辑。单插件工作，不再需要探针 NRO 或二进制补丁。
 
@@ -10,7 +12,7 @@ v0.2.0 新增：完成至少一次恢复后，如果斩味已达到当前上限�
 
 与 World Sharpness Gauge r65 共存：在 mods/load_order.txt 或游戏 MOD 菜单中，让 world-sharpness-gauge 排在 MHGU_PROGRESSIVE_SHARPEN 前面加载。反序会导致斩味条因原版函数校验不符而停用。
 
-安装包 SHA-256: aa482810b065ae3396e93806ab8d3158b8afad5bd47499eb4957b873fb614de4
+安装包 SHA-256: 5cabdd3514f94f243c507f18e3abcfcbfad84f1e80d8ff3b845eaf1a4befeae1
 
 --- 上游 v0.1.1 说明 ---
 
